@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "810782837208",
-    "project_id": "agromarket-f916d",
-    "storage_bucket": "agromarket-f916d.firebasestorage.app"
+    "project_number": "546157650553",
+    "project_id": "agromarket2-212ea",
+    "storage_bucket": "agromarket2-212ea.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:810782837208:android:f008763fbb2d3a85db0aad",
+        "mobilesdk_app_id": "1:546157650553:android:b8f94646611f8cbf3eaaa8",
         "android_client_info": {
           "package_name": "com.example.agromarket"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAAQ-oHEOnt9wtQVilXUqZd0gk8AEuQkSE"
+          "current_key": "AIzaSyCgXovOXJ-vm6WyPmETOr62Vjyx2QOrIOM"
         }
       ],
       "services": {

@@ -163,7 +163,11 @@ fun LoginScreen(
         Button(
             onClick = {
                 if (email.isBlank() || password.isBlank()) {
-                    Toast.makeText(context, "Completa correo y contraseña", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        "Completa correo y contraseña",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@Button
                 }
 
@@ -177,11 +181,21 @@ fun LoginScreen(
                                 .get()
                                 .addOnSuccessListener { document ->
                                     val rol = document.getString("rol") ?: "COMPRADOR"
-                                    Toast.makeText(context, "Bienvenido $rol", Toast.LENGTH_SHORT).show()
+
+                                    Toast.makeText(
+                                        context,
+                                        "Bienvenido $rol",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
                                     onLoginExitoso(rol)
                                 }
                                 .addOnFailureListener {
-                                    Toast.makeText(context, "No se pudo leer el rol", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(
+                                        context,
+                                        "No se pudo leer el rol",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
                                 }
                         } else {
                             Toast.makeText(
@@ -217,6 +231,9 @@ fun RegisterScreen(
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var comerciante by remember { mutableStateOf("") }
+    var nombreNegocio by remember { mutableStateOf("") }
+    var telefono by remember { mutableStateOf("") }
     var rolSeleccionado by remember { mutableStateOf("COMPRADOR") }
 
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -230,7 +247,7 @@ fun RegisterScreen(
     ) {
         Text("Crear cuenta", fontSize = 30.sp)
 
-        Spacer(modifier = Modifier.height(30.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         OutlinedTextField(
             value = email,
@@ -239,7 +256,7 @@ fun RegisterScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         OutlinedTextField(
             value = password,
@@ -249,7 +266,34 @@ fun RegisterScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = comerciante,
+            onValueChange = { comerciante = it },
+            label = { Text("Nombre del comerciante") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = nombreNegocio,
+            onValueChange = { nombreNegocio = it },
+            label = { Text("Nombre del negocio") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = telefono,
+            onValueChange = { telefono = it },
+            label = { Text("Teléfono") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         Text("Selecciona un rol", fontSize = 18.sp)
 
@@ -277,17 +321,31 @@ fun RegisterScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = {
-                if (email.isBlank() || password.isBlank()) {
-                    Toast.makeText(context, "Completa correo y contraseña", Toast.LENGTH_SHORT).show()
+                if (
+                    email.isBlank() ||
+                    password.isBlank() ||
+                    comerciante.isBlank() ||
+                    nombreNegocio.isBlank() ||
+                    telefono.isBlank()
+                ) {
+                    Toast.makeText(
+                        context,
+                        "Completa todos los campos",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@Button
                 }
 
                 if (password.length < 6) {
-                    Toast.makeText(context, "La contraseña debe tener mínimo 6 caracteres", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        "La contraseña debe tener mínimo 6 caracteres",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@Button
                 }
 
@@ -298,10 +356,10 @@ fun RegisterScreen(
 
                             val usuario = hashMapOf(
                                 "id" to uid,
-                                "nombreNegocio" to "Sin negocio",
-                                "comerciante" to "Sin nombre",
+                                "nombreNegocio" to nombreNegocio,
+                                "comerciante" to comerciante,
                                 "rol" to rolSeleccionado,
-                                "telefono" to ""
+                                "telefono" to telefono
                             )
 
                             firestore.collection("usuarios")
@@ -313,6 +371,7 @@ fun RegisterScreen(
                                         "Usuario registrado como $rolSeleccionado",
                                         Toast.LENGTH_SHORT
                                     ).show()
+
                                     onVolverLogin()
                                 }
                                 .addOnFailureListener {
@@ -336,7 +395,7 @@ fun RegisterScreen(
             Text("Registrarse")
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         OutlinedButton(
             onClick = onVolverLogin,
